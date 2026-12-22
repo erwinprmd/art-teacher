@@ -366,3 +366,91 @@ a { color: inherit; text-decoration: none; }
     .welcome-tags { gap: 5px; }
     .welcome-tags span { padding: 5px 7px; font-size: 8px; }
 }
+
+/* AGENDA AKADEMIK */
+.agenda-list {
+    margin: 14px 0 12px;
+}
+.agenda-event {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F3EEEA;
+}
+.agenda-event:last-child {
+    border-bottom: 0;
+}
+.agenda-date {
+    flex: 0 0 43px;
+    min-height: 43px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #F5EDE8;
+    color: var(--burgundy);
+}
+.agenda-date strong {
+    font-size: 13px;
+    line-height: 1.2;
+}
+.agenda-date span {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 700;
+}
+.agenda-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+.agenda-info strong {
+    color: var(--burgundy);
+    font-size: 10px;
+    line-height: 1.4;
+}
+.agenda-info span {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.4;
+}
+.agenda-category {
+    flex: 0 0 auto;
+    padding: 5px 7px;
+    border-radius: 20px;
+    background: #F1E9E3;
+    color: var(--burgundy-soft);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+.agenda-category.estimated {
+    background: #F8F0DF;
+    color: #967543;
+}
+.agenda-empty {
+    padding: 22px 5px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+.agenda-empty[hidden] {
+    display: none;
+}
+@media (max-width: 480px) {
+    .agenda-event {
+        gap: 8px;
+    }
+    .agenda-category {
+        font-size: 6px;
+        padding: 4px 5px;
+    }
+    .agenda-info strong {
+        font-size: 9px;
+    }
+}

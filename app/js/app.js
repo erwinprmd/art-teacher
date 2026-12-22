@@ -46,3 +46,33 @@ const dateText = new Intl.DateTimeFormat("id-ID", {
 }).format(today);
 
 dateElement.textContent = dateText.toLocaleUpperCase("id-ID");
+
+// AGENDA AKADEMIK DASHBOARD
+function updateAcademicAgenda() {
+    const agendaList = document.getElementById("agendaList");
+    const agendaCount = document.getElementById("agendaCount");
+    const agendaEmpty = document.getElementById("agendaEmpty");
+
+    if (!agendaList || !agendaCount || !agendaEmpty) return;
+
+    const events = Array.from(
+        agendaList.querySelectorAll(".agenda-event")
+    );
+
+    // Urutkan seluruh agenda berdasarkan tanggal mulai
+    events.sort((a, b) =>
+        a.dataset.start.localeCompare(b.dataset.start)
+    );
+
+    // Susun ulang seluruh elemen sesuai urutan tanggal
+    events.forEach((event) => {
+        agendaList.appendChild(event);
+        event.hidden = false;
+    });
+
+    agendaCount.textContent = events.length + " agenda";
+    agendaEmpty.hidden = events.length > 0;
+    agendaList.hidden = events.length === 0;
+}
+
+updateAcademicAgenda();
