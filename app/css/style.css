@@ -502,3 +502,156 @@ a { color: inherit; text-decoration: none; }
     .academic-year-panel, .academic-semester-panel { padding: 17px; }
     .academic-current { padding: 18px; }
 }
+
+/* KALENDER DAN JADWAL */
+.calendar-panel, .calendar-schedule-panel {
+    padding: 23px;
+    margin-bottom: 20px;
+}
+.calendar-heading { align-items: center; }
+.calendar-heading h2, .calendar-schedule-panel h2 {
+    margin-top: 5px;
+}
+.calendar-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.calendar-navigation button {
+    min-width: 35px;
+    height: 35px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: 700;
+}
+.calendar-navigation button:hover {
+    background: #F5EBDD;
+    border-color: var(--champagne);
+}
+.calendar-navigation #todayMonth {
+    padding: 0 12px;
+    font-size: 10px;
+}
+.calendar-agenda-list {
+    margin-top: 15px;
+}
+.calendar-agenda-list .agenda-event {
+    padding: 15px 0;
+}
+.calendar-empty {
+    padding: 28px 10px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+.calendar-schedule-panel .schedule-list {
+    margin-top: 15px;
+}
+.calendar-schedule-panel .schedule-item {
+    padding: 13px 0;
+}
+@media (max-width: 700px) {
+    .calendar-panel, .calendar-schedule-panel { padding: 17px; }
+    .calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .calendar-navigation { align-self: flex-end; }
+}
+
+/* PENGELOLAAN AGENDA */
+.calendar-agenda-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 18px 0 8px;
+}
+.agenda-form {
+    margin: 15px 0 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FCFAF8;
+}
+.agenda-form[hidden] { display: none; }
+.agenda-form-heading, .agenda-form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.agenda-form-heading { margin-bottom: 18px; }
+.agenda-form-heading h3 {
+    margin: 0;
+    color: var(--burgundy);
+    font-size: 15px;
+}
+.agenda-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+.agenda-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 700;
+}
+.agenda-form-grid input,
+.agenda-form-grid select,
+.agenda-form-grid textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+}
+.agenda-description-field { grid-column: 1 / -1; }
+.agenda-form-grid textarea { resize: vertical; }
+.agenda-form-actions {
+    justify-content: flex-end;
+    margin-top: 17px;
+}
+.agenda-cancel {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 13px;
+    background: #fff;
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 700;
+}
+.agenda-event-actions {
+    display: flex;
+    gap: 5px;
+    margin-left: auto;
+}
+.agenda-event-actions button {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--burgundy);
+    font-size: 9px;
+    font-weight: 700;
+}
+.agenda-event-actions button:hover { background: #F5EBDD; }
+@media (max-width: 600px) {
+    .agenda-form-grid { grid-template-columns: 1fr; }
+    .agenda-description-field { grid-column: auto; }
+    .agenda-event { flex-wrap: wrap; }
+}
