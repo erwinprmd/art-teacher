@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#542D3A">
+    <meta name="description" content="ART TEACHER - Sistem Manajemen Pembelajaran Seni">
+    <title>Dashboard | ART TEACHER</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">A</div>
+                <div class="brand-text">
+                    <strong>ART TEACHER</strong>
+                    <span>TEACHING MANAGEMENT</span>
+                </div>
+                <button class="sidebar-close" id="sidebarClose" aria-label="Tutup menu">×</button>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="nav-group">
+                    <span class="nav-heading">MENU UTAMA</span>
+                    <a href="#" class="nav-link active" data-page="Dashboard">
+                        <span class="nav-icon">⌂</span><span>Dashboard</span>
+                    </a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-heading">AKADEMIK</span>
+                    <a href="#" class="nav-link" data-page="Pengaturan Akademik"><span class="nav-icon">▦</span><span>Pengaturan Akademik</span></a>
+                    <a href="#" class="nav-link" data-page="Kalender & Jadwal"><span class="nav-icon">▣</span><span>Kalender & Jadwal</span></a>
+                    <a href="#" class="nav-link" data-page="Perencanaan Pembelajaran"><span class="nav-icon">✎</span><span>Perencanaan Pembelajaran</span></a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-heading">PEMBELAJARAN</span>
+                    <a href="#" class="nav-link" data-page="Kelas & Siswa"><span class="nav-icon">♧</span><span>Kelas & Siswa</span></a>
+                    <a href="#" class="nav-link" data-page="Jurnal & Kehadiran"><span class="nav-icon">▤</span><span>Jurnal & Kehadiran</span></a>
+                    <a href="#" class="nav-link" data-page="Penilaian"><span class="nav-icon">☆</span><span>Penilaian</span></a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-heading">SUMBER BELAJAR</span>
+                    <a href="#" class="nav-link" data-page="Materi Pembelajaran"><span class="nav-icon">▧</span><span>Materi Pembelajaran</span></a>
+                    <a href="#" class="nav-link" data-page="Dokumen & Portofolio"><span class="nav-icon">▱</span><span>Dokumen & Portofolio</span></a>
+                </div>
+
+                <div class="nav-group">
+                    <span class="nav-heading">LAINNYA</span>
+                    <a href="#" class="nav-link" data-page="Laporan"><span class="nav-icon">▥</span><span>Laporan</span></a>
+                    <a href="#" class="nav-link" data-page="Pengaturan"><span class="nav-icon">⚙</span><span>Pengaturan</span></a>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-mark">✦</div>
+                <div>
+                    <strong>Ruang Berkarya</strong>
+                    <span>Mengelola pembelajaran seni</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <main class="main-area">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+                <div class="breadcrumb"><span>ART TEACHER</span><span class="breadcrumb-separator">/</span><strong id="breadcrumbPage">Dashboard</strong></div>
+                <div class="topbar-right">
+                    <button class="icon-button" aria-label="Notifikasi">♧<i></i></button>
+                    <div class="profile">
+                        <div class="avatar">EP</div>
+                        <div class="profile-info"><strong>Erwin Permadi</strong><span>Guru</span></div>
+                        <span class="profile-arrow">⌄</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <section class="welcome-banner">
+                    <div class="welcome-copy">
+                        <span class="eyebrow" id="todayDate">RABU, 23 DESEMBER 2026</span>
+                        <h1>Selamat datang,<br><em>Erwin Permadi.</em></h1>
+                        <p>Mari persiapkan pembelajaran yang kreatif dan bermakna.</p>
+                        <div class="welcome-tags">
+                            <span>TA 2026/2027</span><span>Semester 2</span><span>Seni Tari</span>
+                        </div>
+                    </div>
+                    <div class="welcome-art" aria-hidden="true">
+                        <div class="art-circle"></div>
+                        <div class="art-ornament">✧</div>
+                        <div class="art-figure">舞</div>
+                        <span class="art-caption">CREATIVITY · CULTURE · EDUCATION</span>
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon rose">♧</div>
+                        <div><span class="stat-label">Rombongan Belajar</span><strong>7</strong><small>Kelas VIII</small></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon gold">▦</div>
+                        <div><span class="stat-label">JP per Minggu</span><strong>14</strong><small>490 menit</small></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon beige">▤</div>
+                        <div><span class="stat-label">Mata Pelajaran Aktif</span><strong>1</strong><small>Seni Tari</small></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon mauve">◇</div>
+                        <div><span class="stat-label">Tahun Ajaran</span><strong class="year-value">2026/27</strong><small>Semester 2</small></div>
+                    </article>
+                </section>
+
+                <section class="dashboard-grid">
+                    <article class="panel subject-panel">
+                        <div class="panel-heading">
+                            <div><span class="section-kicker">AKADEMIK</span><h2>Mata Pelajaran Aktif</h2></div>
+                            <span class="status-pill"><i></i> Aktif</span>
+                        </div>
+                        <div class="subject-content">
+                            <div class="subject-art">舞</div>
+                            <div class="subject-details">
+                                <h3>Seni Tari</h3>
+                                <p>Kelas VIII · SMPN 5 Cileunyi</p>
+                                <span>Fase D · Kurikulum Merdeka</span>
+                            </div>
+                        </div>
+                        <div class="panel-footer"><a href="#" data-page="Pengaturan Akademik">Lihat detail <span>→</span></a></div>
+                    </article>
+
+                    <article class="panel schedule-panel">
+                        <div class="panel-heading">
+                            <div><span class="section-kicker">AGENDA</span><h2>Jadwal Mengajar</h2></div>
+                            <span class="count-pill">14 JP / Minggu</span>
+                        </div>
+                        <div class="schedule-list">
+                            <div class="schedule-item">
+                                <div class="schedule-day">SEN<span>MON</span></div>
+                                <div class="schedule-info"><strong>08.55 – 09.30</strong><span>Seni Tari · Kelas 8A</span></div>
+                                <span class="schedule-dot"></span>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-day">RAB<span>WED</span></div>
+                                <div class="schedule-info"><strong>10.50 – 12.00</strong><span>Seni Tari · Kelas 8C</span></div>
+                                <span class="schedule-dot"></span>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-day">KAM<span>THU</span></div>
+                                <div class="schedule-info"><strong>07.00 – 09.20</strong><span>Seni Tari · Kelas 8B & 8D</span></div>
+                                <span class="schedule-dot"></span>
+                            </div>
+                        </div>
+                        <div class="panel-footer"><a href="#" data-page="Kalender & Jadwal">Lihat semua jadwal <span>→</span></a></div>
+                    </article>
+
+                    <article class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div><span class="section-kicker">TERKINI</span><h2>Aktivitas Terbaru</h2></div>
+                        </div>
+                        <div class="empty-state">
+                            <div class="empty-icon">✧</div>
+                            <strong>Belum ada aktivitas</strong>
+                            <p>Aktivitas pembelajaranmu akan muncul di sini.</p>
+                        </div>
+                    </article>
+
+                    <article class="panel announcement-panel">
+                        <div class="panel-heading">
+                            <div><span class="section-kicker">INFORMASI</span><h2>Pengumuman</h2></div>
+                        </div>
+                        <div class="empty-state">
+                            <div class="empty-icon">♧</div>
+                            <strong>Belum ada pengumuman</strong>
+                            <p>Informasi penting akan ditampilkan di sini.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <footer class="page-footer">
+                    <span>© 2026 ART TEACHER</span>
+                    <span>Ruang digital untuk pembelajaran seni.</span>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <script src="./js/app.js"></script>
+</body>
+</html>
