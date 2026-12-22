@@ -84,6 +84,7 @@
             </header>
 
             <div class="page-content">
+                <div id="dashboardPage" class="page-view is-active">
                 <section class="welcome-banner">
                     <div class="welcome-copy">
                         <span class="eyebrow" id="todayDate">RABU, 23 DESEMBER 2026</span>
@@ -278,6 +279,58 @@
 </article>
                 </section>
 
+                </div>
+
+                <section id="academicPage" class="page-view">
+                    <div class="page-heading">
+                        <span class="section-kicker">PENGELOLAAN DATA</span>
+                        <h1>Pengaturan Akademik</h1>
+                        <p>Kelola tahun ajaran dan semester untuk kegiatan pembelajaran.</p>
+                    </div>
+
+                    <article class="panel academic-current">
+                        <div>
+                            <span class="section-kicker">PERIODE AKADEMIK AKTIF</span>
+                            <h2 id="activeYearTitle">2026/2027</h2>
+                            <p id="activeSemesterLabel">Semester 2</p>
+                        </div>
+                        <span class="status-pill"><i></i> Aktif</span>
+                    </article>
+
+                    <div class="academic-layout">
+                        <article class="panel academic-year-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="section-kicker">PERIODE</span>
+                                    <h2>Daftar Tahun Ajaran</h2>
+                                </div>
+                                <button class="primary-button" id="addAcademicYear">+ Tahun Ajaran</button>
+                            </div>
+                            <div id="academicYearList" class="academic-year-list"></div>
+                        </article>
+
+                        <article class="panel academic-semester-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="section-kicker">PENGATURAN PERIODE</span>
+                                    <h2>Semester Aktif</h2>
+                                </div>
+                            </div>
+                            <p class="academic-description">Pilih semester yang sedang berjalan pada tahun ajaran aktif.</p>
+                            <div class="semester-options">
+                                <button class="semester-option" data-semester="1">
+                                    <strong>Semester 1</strong>
+                                    <span>Ganjil</span>
+                                </button>
+                                <button class="semester-option" data-semester="2">
+                                    <strong>Semester 2</strong>
+                                    <span>Genap</span>
+                                </button>
+                            </div>
+                            <p class="academic-note">Pengaturan ini menjadi acuan untuk jurnal, penilaian, dan laporan pembelajaran.</p>
+                        </article>
+                    </div>
+                </section>
                 <footer class="page-footer">
                     <span>© 2026 ART TEACHER</span>
                     <span>Ruang digital untuk pembelajaran seni.</span>

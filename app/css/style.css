@@ -454,3 +454,51 @@ a { color: inherit; text-decoration: none; }
         font-size: 9px;
     }
 }
+
+/* HALAMAN PENGATURAN AKADEMIK */
+.page-view { display: none; }
+.page-view.is-active { display: block; }
+.page-heading { margin: 8px 0 22px; }
+.page-heading h1 { color: var(--burgundy); font-size: 25px; margin: 7px 0; }
+.page-heading p, .academic-description { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.academic-current {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 15px; padding: 23px; margin-bottom: 18px;
+    background: linear-gradient(120deg, #fff, #F8F1EA);
+}
+.academic-current h2 { color: var(--burgundy); font-size: 25px; margin: 8px 0 4px; }
+.academic-current p { color: var(--muted); font-size: 12px; }
+.academic-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+.academic-year-panel, .academic-semester-panel { min-width: 0; padding: 22px; }
+.academic-year-list { margin-top: 18px; }
+.academic-year-item {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 15px 0; border-bottom: 1px solid #F0E9E3;
+}
+.academic-year-item:last-child { border-bottom: 0; }
+.academic-year-item strong { display: block; color: var(--burgundy); font-size: 13px; }
+.academic-year-item small { display: block; color: var(--muted); font-size: 10px; margin-top: 5px; }
+.academic-year-actions { display: flex; align-items: center; gap: 8px; }
+.academic-year-actions button, .semester-option {
+    border: 1px solid #E8DCCD; border-radius: 8px; padding: 9px 12px;
+    background: #fff; color: var(--burgundy); cursor: pointer;
+    font-family: inherit; font-size: 10px; font-weight: 700;
+}
+.academic-year-actions button:hover, .semester-option:hover { background: #F8F1EA; }
+.primary-button {
+    border: 0; border-radius: 8px; padding: 10px 13px;
+    background: var(--burgundy); color: #fff; cursor: pointer;
+    font-family: inherit; font-size: 10px; font-weight: 700;
+}
+.primary-button:hover { background: var(--burgundy-soft); }
+.semester-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.semester-option { display: flex; flex-direction: column; gap: 7px; text-align: left; padding: 17px; }
+.semester-option strong { font-size: 13px; }
+.semester-option span { color: var(--muted); font-size: 10px; font-weight: 400; }
+.semester-option.is-selected { background: #F5EBDD; border-color: var(--champagne); box-shadow: inset 0 0 0 1px var(--champagne); }
+.academic-note { margin-top: 20px; padding: 13px; border-radius: 8px; background: #F8F5F1; color: var(--muted); font-size: 10px; line-height: 1.6; }
+@media (max-width: 700px) {
+    .academic-layout { grid-template-columns: 1fr; }
+    .academic-year-panel, .academic-semester-panel { padding: 17px; }
+    .academic-current { padding: 18px; }
+}
