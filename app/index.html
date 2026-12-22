@@ -406,7 +406,52 @@
                             </div>
                             <span class="count-pill">14 JP / Minggu</span>
                         </div>
-                        <div id="calendarScheduleList" class="schedule-list"></div>
+                        <div class="schedule-toolbar">
+    <button type="button" class="primary-button" id="addScheduleButton">+ Tambah Jadwal</button>
+</div>
+<form id="scheduleForm" class="agenda-form schedule-form" hidden>
+    <div class="agenda-form-heading">
+        <h3 id="scheduleFormTitle">Tambah Jadwal Mengajar</h3>
+        <button type="button" class="agenda-cancel" id="cancelScheduleButton">Tutup</button>
+    </div>
+    <input type="hidden" id="scheduleEditId">
+    <div class="agenda-form-grid">
+        <label>
+            Hari
+            <select id="scheduleDayInput" required>
+                <option value="MON">Senin</option>
+                <option value="TUE">Selasa</option>
+                <option value="WED">Rabu</option>
+                <option value="THU">Kamis</option>
+                <option value="FRI">Jumat</option>
+                <option value="SAT">Sabtu</option>
+                <option value="SUN">Minggu</option>
+            </select>
+        </label>
+        <label>
+            Kelas
+            <input type="text" id="scheduleClassInput" maxlength="30" required placeholder="Contoh: 8A">
+        </label>
+        <label>
+            Mata pelajaran
+            <input type="text" id="scheduleSubjectInput" maxlength="60" required value="Seni Tari">
+        </label>
+        <label>
+            Jumlah JP
+            <input type="number" id="scheduleJpInput" min="1" max="12" value="2" required>
+        </label>
+        <label class="agenda-description-field">
+            Rentang waktu
+            <input type="text" id="scheduleTimeInput" required placeholder="08:55-09:30, 10:15-10:50">
+            <small>Pisahkan setiap sesi dengan koma. Format 24 jam.</small>
+        </label>
+    </div>
+    <div class="agenda-form-actions">
+        <button type="button" class="agenda-cancel" id="resetScheduleButton">Batal</button>
+        <button type="submit" class="primary-button">Simpan Jadwal</button>
+    </div>
+</form>
+<div id="calendarScheduleList" class="schedule-list"></div>
                     </article>
                 </section>
                 <footer class="page-footer">
@@ -419,5 +464,6 @@
     <script src="./js/app.js"></script>
 </body>
 </html>
+
 
 

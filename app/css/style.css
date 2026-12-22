@@ -655,3 +655,63 @@ a { color: inherit; text-decoration: none; }
     .agenda-description-field { grid-column: auto; }
     .agenda-event { flex-wrap: wrap; }
 }
+
+/* PENGELOLAAN JADWAL MENGAJAR */
+.schedule-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 15px 0;
+}
+.schedule-form {
+    margin: 14px 0 18px;
+}
+.schedule-form small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+.schedule-item {
+    min-width: 0;
+}
+.schedule-item .schedule-info {
+    min-width: 0;
+}
+.schedule-item .schedule-info strong {
+    overflow-wrap: anywhere;
+}
+.schedule-actions {
+    display: flex;
+    gap: 5px;
+    margin-left: auto;
+}
+.schedule-actions button {
+    border: 1px solid #E9DFDA;
+    border-radius: 6px;
+    padding: 5px 8px;
+    background: #fff;
+    color: var(--burgundy);
+    font-size: 10px;
+    cursor: pointer;
+}
+.schedule-actions button:hover {
+    background: #F5EDE8;
+}
+.schedule-actions .delete-schedule {
+    color: #A34848;
+}
+.schedule-empty {
+    padding: 22px 10px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+@media (max-width: 500px) {
+    .schedule-item {
+        flex-wrap: wrap;
+    }
+    .schedule-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

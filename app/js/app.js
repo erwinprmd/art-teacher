@@ -504,3 +504,342 @@ renderCalendarPage();
 // ==========================================
 // AKHIR PENGELOLAAN AGENDA
 // ==========================================
+
+// ==========================================
+// PENGELOLAAN JADWAL MENGAJAR
+// ==========================================
+const scheduleStorageKey = "artTeacherTeachingSchedules";
+
+const scheduleDays = {
+    MON: { name: "SEN", english: "MON", order: 1 },
+    TUE: { name: "SEL", english: "TUE", order: 2 },
+    WED: { name: "RAB", english: "WED", order: 3 },
+    THU: { name: "KAM", english: "THU", order: 4 },
+    FRI: { name: "JUM", english: "FRI", order: 5 },
+    SAT: { name: "SAB", english: "SAT", order: 6 },
+    SUN: { name: "MIN", english: "SUN", order: 7 }
+};
+
+function readInitialSchedules() {
+    return [...document.querySelectorAll("#dashboardPage .schedule-item")]
+        .map((item, index) => {
+            const day = item.querySelector(".schedule-day span")?.textContent.trim();
+            const info = item.querySelector(".schedule-info");
+            const description = info?.querySelector("span")?.textContent || "";
+            const match = description.match(/^(.+?)\s*·\s*Kelas\s+(.+?)\s*·\s*(\d+)\s*JP$/);
+            const dayCode = Object.keys(scheduleDays).find(key =>
+                scheduleDays[key].english === day
+            );
+
+            if (!match || !dayCode) return null;
+
+            return {
+                id: "initial-" + index,
+                day: dayCode,
+                className: match[2].trim(),
+                subject: match[1].trim(),
+                times: info.querySelector("strong")?.textContent.trim() || "",
+                jp: Number(match[3])
+            };
+        })
+        .filter(Boolean);
+}
+
+function loadTeachingSchedules() {
+    try {
+        const saved = localStorage.getItem(scheduleStorageKey);
+        if (saved !== null) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+        }
+    } catch (error) {
+        console.error("Gagal membaca jadwal tersimpan:", error);
+    }
+
+    return readInitialSchedules();
+}
+
+let teachingSchedules = loadTeachingSchedules();
+
+function saveTeachingSchedules() {
+    try {
+        localStorage.setItem(scheduleStorageKey, JSON.stringify(teachingSchedules));
+        return true;
+    } catch (error) {
+        alert("Jadwal gagal disimpan di browser. Periksa ruang penyimpanan.");
+        console.error(error);
+        return false;
+    }
+}
+
+function sortTeachingSchedules() {
+    teachingSchedules.sort((a, b) => {
+        const dayDifference =
+            scheduleDays[a.day].order - scheduleDays[b.day].order;
+
+        if (dayDifference !== 0) return dayDifference;
+
+        return (a.times.split(",")[0] || "").localeCompare(
+            b.times.split(",")[0] || ""
+        );
+    });
+}
+
+function updateScheduleCounts() {
+    const total = teachingSchedules.reduce((sum, item) => sum + Number(item.jp || 0), 0);
+
+    document.querySelectorAll(
+        ".schedule-panel .count-pill, .calendar-schedule-panel .count-pill"
+    ).forEach(element => {
+        element.textContent = total + " JP / Minggu";
+    });
+}
+
+function createScheduleElement(item, editable = false) {
+    const day = scheduleDays[item.day];
+    const element = document.createElement("div");
+    element.className = "schedule-item";
+    element.dataset.id = item.id;
+
+    const dayElement = document.createElement("div");
+    dayElement.className = "schedule-day";
+
+    const dayName = document.createElement("span");
+    dayName.textContent = day.name;
+
+    const dayEnglish = document.createElement("span");
+    dayEnglish.textContent = day.english;
+
+    dayElement.append(dayName, dayEnglish);
+
+    const info = document.createElement("div");
+    info.className = "schedule-info";
+
+    const times = document.createElement("strong");
+    times.textContent = item.times.replace(/\s*,\s*/g, " · ");
+
+    const description = document.createElement("span");
+    description.textContent =
+        item.subject + " · Kelas " + item.className + " · " + item.jp + " JP";
+
+    info.append(times, description);
+
+    const dot = document.createElement("span");
+    dot.className = "schedule-dot";
+
+    element.append(dayElement, info, dot);
+
+    if (editable) {
+        const actions = document.createElement("div");
+        actions.className = "schedule-actions";
+
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "edit-schedule";
+        edit.textContent = "Edit";
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete-schedule";
+        remove.textContent = "Hapus";
+
+        actions.append(edit, remove);
+        element.append(actions);
+    }
+
+    return element;
+}
+
+function renderTeachingSchedule() {
+    sortTeachingSchedules();
+
+    const dashboardList = document.querySelector("#dashboardPage .schedule-list");
+    const calendarList = document.getElementById("calendarScheduleList");
+
+    if (dashboardList) {
+        dashboardList.replaceChildren();
+
+        teachingSchedules.forEach(item => {
+            dashboardList.appendChild(createScheduleElement(item));
+        });
+
+        if (teachingSchedules.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "schedule-empty";
+            empty.textContent = "Belum ada jadwal mengajar.";
+            dashboardList.appendChild(empty);
+        }
+    }
+
+    if (calendarList) {
+        calendarList.replaceChildren();
+
+        teachingSchedules.forEach(item => {
+            calendarList.appendChild(createScheduleElement(item, true));
+        });
+
+        if (teachingSchedules.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "schedule-empty";
+            empty.textContent = "Belum ada jadwal mengajar.";
+            calendarList.appendChild(empty);
+        }
+    }
+
+    updateScheduleCounts();
+}
+
+function resetScheduleForm() {
+    document.getElementById("scheduleForm").reset();
+    document.getElementById("scheduleEditId").value = "";
+    document.getElementById("scheduleFormTitle").textContent = "Tambah Jadwal Mengajar";
+    document.getElementById("scheduleJpInput").value = "2";
+    document.getElementById("scheduleSubjectInput").value = "Seni Tari";
+}
+
+function openScheduleForm() {
+    const form = document.getElementById("scheduleForm");
+    form.hidden = false;
+    form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("scheduleDayInput").focus();
+}
+
+function editTeachingSchedule(id) {
+    const item = teachingSchedules.find(schedule => schedule.id === id);
+    if (!item) return;
+
+    document.getElementById("scheduleEditId").value = item.id;
+    document.getElementById("scheduleDayInput").value = item.day;
+    document.getElementById("scheduleClassInput").value = item.className;
+    document.getElementById("scheduleSubjectInput").value = item.subject;
+    document.getElementById("scheduleTimeInput").value = item.times;
+    document.getElementById("scheduleJpInput").value = item.jp;
+    document.getElementById("scheduleFormTitle").textContent = "Edit Jadwal Mengajar";
+
+    openScheduleForm();
+}
+
+function deleteTeachingSchedule(id) {
+    const item = teachingSchedules.find(schedule => schedule.id === id);
+    if (!item) return;
+
+    if (!confirm("Hapus jadwal kelas " + item.className + " pada hari " +
+        scheduleDays[item.day].name + "?")) return;
+
+    const previous = teachingSchedules;
+    teachingSchedules = teachingSchedules.filter(schedule => schedule.id !== id);
+
+    if (!saveTeachingSchedules()) {
+        teachingSchedules = previous;
+        return;
+    }
+
+    renderTeachingSchedule();
+}
+
+document.getElementById("addScheduleButton").addEventListener("click", () => {
+    resetScheduleForm();
+    openScheduleForm();
+});
+
+document.getElementById("cancelScheduleButton").addEventListener("click", () => {
+    document.getElementById("scheduleForm").hidden = true;
+    resetScheduleForm();
+});
+
+document.getElementById("resetScheduleButton").addEventListener("click", () => {
+    document.getElementById("scheduleForm").hidden = true;
+    resetScheduleForm();
+});
+
+document.getElementById("calendarScheduleList").addEventListener("click", event => {
+    const row = event.target.closest(".schedule-item");
+    if (!row) return;
+
+    if (event.target.closest(".edit-schedule")) {
+        editTeachingSchedule(row.dataset.id);
+    }
+
+    if (event.target.closest(".delete-schedule")) {
+        deleteTeachingSchedule(row.dataset.id);
+    }
+});
+
+document.getElementById("scheduleForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const id = document.getElementById("scheduleEditId").value;
+    const day = document.getElementById("scheduleDayInput").value;
+    const className = document.getElementById("scheduleClassInput").value.trim();
+    const subject = document.getElementById("scheduleSubjectInput").value.trim();
+    const times = document.getElementById("scheduleTimeInput").value.trim();
+    const jp = Number(document.getElementById("scheduleJpInput").value);
+
+    const timeSlots = times.split(",").map(value => value.trim());
+    const timePattern = /^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/;
+
+    if (!timeSlots.length || timeSlots.some(value => !timePattern.test(value))) {
+        alert("Format waktu tidak valid. Gunakan contoh 08:55-09:30, 10:15-10:50.");
+        return;
+    }
+
+    const invalidOrder = timeSlots.some(value => {
+        const [start, end] = value.split("-");
+        return start >= end;
+    });
+
+    if (invalidOrder) {
+        alert("Jam selesai harus lebih besar daripada jam mulai.");
+        return;
+    }
+
+    if (!scheduleDays[day] || !className || !subject || !Number.isInteger(jp) || jp < 1 || jp > 12) {
+        alert("Periksa kembali data jadwal.");
+        return;
+    }
+
+    const schedule = {
+        id: id || ("schedule-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7)),
+        day,
+        className,
+        subject,
+        times: timeSlots.join(", "),
+        jp
+    };
+
+    const previous = [...teachingSchedules];
+
+    if (id) {
+        teachingSchedules = teachingSchedules.map(item =>
+            item.id === id ? schedule : item
+        );
+    } else {
+        teachingSchedules.push(schedule);
+    }
+
+    if (!saveTeachingSchedules()) {
+        teachingSchedules = previous;
+        return;
+    }
+
+    document.getElementById("scheduleForm").hidden = true;
+    resetScheduleForm();
+    renderTeachingSchedule();
+
+    if (typeof renderCalendarPage === "function") {
+        renderCalendarPage();
+    }
+});
+
+const renderCalendarPageBeforeSchedule = renderCalendarPage;
+
+renderCalendarPage = function() {
+    renderCalendarPageBeforeSchedule();
+    renderTeachingSchedule();
+};
+
+renderTeachingSchedule();
+
+// ==========================================
+// AKHIR PENGELOLAAN JADWAL MENGAJAR
+// ==========================================
