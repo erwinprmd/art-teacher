@@ -1,0 +1,20 @@
+﻿{
+    "name":  "ART TEACHER - Teaching Management",
+    "short_name":  "ART TEACHER",
+    "description":  "Sistem Manajemen Pembelajaran Seni",
+    "lang":  "id",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "orientation":  "any",
+    "background_color":  "#FFFFFF",
+    "theme_color":  "#542D3A",
+    "icons":  [
+                  {
+                      "purpose":  "any",
+                      "type":  "image/svg+xml",
+                      "sizes":  "any",
+                      "src":  "./assets/icons/icon.svg"
+                  }
+              ]
+}
